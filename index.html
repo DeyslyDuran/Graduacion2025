@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promo Mariely</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #001a33 0%, #003366 25%, #004d7a 50%, #003366 75%, #001a33 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(192, 192, 192, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(192, 192, 192, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(192, 192, 192, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .invitation {
+            max-width: 500px;
+            width: 100%;
+            background: linear-gradient(180deg, #001a33 0%, #003366 50%, #004d7a 100%);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(192, 192, 192, 0.6), 0 0 100px rgba(192, 192, 192, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(192, 192, 192, 0.3);
+        }
+
+        .invitation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(192, 192, 192, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 2.2em;
+            color: #c0c0c0;
+            font-weight: bold;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.5), 0 0 20px rgba(192, 192, 192, 0.8);
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .subtitle {
+            font-size: 1.6em;
+            color: #e0e0e0;
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.4);
+            animation: fadeInDown 1.8s ease;
+        }
+
+        .names {
+            font-size: 2em;
+            color: #d4d4d4;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.5), 0 0 15px rgba(192, 192, 192, 0.6);
+            animation: fadeInDown 2s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .envelope-section {
+            text-align: center;
+            margin: 30px 0;
+            animation: fadeIn 2s ease;
+        }
+
+        .envelope {
+            width: 200px;
+            height: 140px;
+            margin: 0 auto;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a2f4f 0%, #0a1628 100%);
+            position: relative;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 70px solid #c0c0c0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top;
+            animation: flapAnimation 4s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(192, 192, 192, 0.3);
+        }
+
+        @keyframes flapAnimation {
+            0% { transform: rotateX(0deg); }
+            25% { transform: rotateX(-180deg); }
+            50% { transform: rotateX(-180deg); }
+            75% { transform: rotateX(0deg); }
+            100% { transform: rotateX(0deg); }
+        }
+
+        .letter {
+            width: 160px;
+            height: 100px;
+            background: white;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+            color: #0a1628;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            animation: letterAnimation 4s ease-in-out infinite;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            line-height: 1.4;
+            z-index: 10;
+        }
+
+        @keyframes letterAnimation {
+            0% { transform: translate(-50%, -50%) translateY(0); opacity: 0; }
+            25% { transform: translate(-50%, -50%) translateY(-40px); opacity: 1; }
+            50% { transform: translate(-50%, -50%) translateY(-40px); opacity: 1; }
+            75% { transform: translate(-50%, -50%) translateY(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) translateY(0); opacity: 0; }
+        }
+
+        .seal {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #c0c0c0 0%, #a8a8a8 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 5px 15px rgba(192, 192, 192, 0.5);
+            animation: pulse 2s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+        }
+
+        .monogram-section {
+            text-align: center;
+            margin: 40px 0;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .monogram {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            position: relative;
+            animation: rotateMonogram 20s linear infinite;
+        }
+
+        @keyframes rotateMonogram {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .monogram-circle {
+            width: 100%;
+            height: 100%;
+            border: 3px solid #c0c0c0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(192, 192, 192, 0.1) 0%, transparent 70%);
+            box-shadow: 0 0 30px rgba(192, 192, 192, 0.4);
+            animation: rotateReverse 20s linear infinite;
+        }
+
+        @keyframes rotateReverse {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        .monogram-letter {
+            font-size: 4em;
+            color: #c0c0c0;
+            font-weight: bold;
+            font-family: 'Brush Script MT', cursive;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(192, 192, 192, 0.8);
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 32px;
+            animation: floatFlower 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+        }
+
+        .flower1 { 
+            top: 5%; 
+            left: 5%; 
+            animation-delay: 0s; 
+        }
+        .flower1::before { content: '🌸'; }
+        
+        .flower2 { 
+            top: 10%; 
+            right: 10%; 
+            animation-delay: 1s; 
+        }
+        .flower2::before { content: '🌺'; }
+        
+        .flower3 { 
+            bottom: 10%; 
+            left: 10%; 
+            animation-delay: 2s; 
+        }
+        .flower3::before { content: '🌼'; }
+        
+        .flower4 { 
+            bottom: 5%; 
+            right: 5%; 
+            animation-delay: 3s; 
+        }
+        .flower4::before { content: '🌷'; }
+
+        .flower5 {
+            top: 50%;
+            left: 5%;
+            animation-delay: 1.5s;
+        }
+        .flower5::before { content: '🌹'; }
+
+        .flower6 {
+            top: 50%;
+            right: 5%;
+            animation-delay: 2.5s;
+        }
+        .flower6::before { content: '💐'; }
+
+        @keyframes floatFlower {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-15px) rotate(180deg) scale(1.2); }
+        }
+
+        .info-section {
+            margin: 30px 0;
+            animation: fadeIn 3s ease;
+        }
+
+        .info-text {
+            text-align: center;
+            color: #d4d4d4;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .date-section {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(192, 192, 192, 0.15);
+            border-radius: 15px;
+            border: 1px solid rgba(192, 192, 192, 0.3);
+        }
+
+        .day-name {
+            font-size: 1.2em;
+            color: #e0e0e0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .date-large {
+            font-size: 4em;
+            color: #c0c0c0;
+            font-weight: bold;
+            margin: 10px 0;
+            animation: scaleDate 2s ease-in-out infinite;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.6), 0 0 30px rgba(192, 192, 192, 0.8);
+        }
+
+        @keyframes scaleDate {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .month-year {
+            font-size: 1.2em;
+            color: #d4d4d4;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .time {
+            font-size: 1.3em;
+            color: #d4d4d4;
+            margin-top: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .address {
+            text-align: center;
+            color: #d4d4d4;
+            font-size: 0.95em;
+            margin-top: 15px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .closing {
+            text-align: center;
+            margin: 30px 0 20px;
+            color: #d4d4d4;
+            font-size: 1.1em;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .signature {
+            text-align: center;
+            font-size: 1.8em;
+            color: #c0c0c0;
+            font-family: 'Brush Script MT', cursive;
+            margin-top: 20px;
+            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.5), 0 0 15px rgba(192, 192, 192, 0.6);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(45deg, #c0c0c0, #ffffff, #c0c0c0);
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(192, 192, 192, 0.8), 0 0 40px rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(2) rotate(180deg); }
+        }
+
+        .sparkle1 { top: 15%; left: 10%; animation-delay: 0s; }
+        .sparkle2 { top: 25%; right: 15%; animation-delay: 0.5s; }
+        .sparkle3 { top: 55%; left: 20%; animation-delay: 1s; }
+        .sparkle4 { top: 65%; right: 10%; animation-delay: 1.5s; }
+        .sparkle5 { top: 40%; left: 5%; animation-delay: 2s; }
+        .sparkle6 { top: 50%; right: 8%; animation-delay: 2.5s; }
+        .sparkle7 { top: 80%; left: 15%; animation-delay: 3s; }
+        .sparkle8 { top: 10%; right: 25%; animation-delay: 3.5s; }
+        .sparkle9 { top: 70%; right: 20%; animation-delay: 4s; }
+        .sparkle10 { top: 35%; left: 12%; animation-delay: 4.5s; }
+    </style>
+</head>
+<body>
+    <div class="invitation">
+        <div class="sparkle sparkle1"></div>
+        <div class="sparkle sparkle2"></div>
+        <div class="sparkle sparkle3"></div>
+        <div class="sparkle sparkle4"></div>
+        <div class="sparkle sparkle5"></div>
+        <div class="sparkle sparkle6"></div>
+        <div class="sparkle sparkle7"></div>
+        <div class="sparkle sparkle8"></div>
+        <div class="sparkle sparkle9"></div>
+        <div class="sparkle sparkle10"></div>
+        
+        <div class="content">
+            <div class="header">
+                <div class="title">MI GRADUACIÓN</div>
+                <div class="subtitle">PROMO 2025</div>
+                <div class="names" style="margin-top: 20px;">Mariely Duran Alipaz</div>
+            </div>
+
+            <div class="envelope-section">
+                <div class="envelope">
+                    <div class="envelope-body">
+                        <div class="envelope-flap"></div>
+                        <div class="letter">¡Te esperamos!</div>
+                        <div class="seal"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="monogram-section">
+                <div class="monogram">
+                    <div class="flower flower1"></div>
+                    <div class="flower flower2"></div>
+                    <div class="flower flower3"></div>
+                    <div class="flower flower4"></div>
+                    <div class="flower flower5"></div>
+                    <div class="flower flower6"></div>
+                    <div class="monogram-circle">
+                        <div class="monogram-letter">M</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <p class="info-text">
+                    Una nueva fase se inicia en nuestras vidas y te invitamos<br>
+                    a celebrar con nosotros este día especial!
+                </p>
+
+                <div class="date-section">
+                    <div class="day-name">VIERNES</div>
+                    <div class="date-large">12</div>
+                    <div class="month-year">DICIEMBRE</div>
+                    <div class="month-year">2025</div>
+                    <div class="time">19:30 PM</div>
+                    <div class="address">
+                        Coliseo de San Buenaventura
+                    </div>
+                </div>
+            </div>
+
+            <div class="closing">
+                ¡CONTAMOS CON TU PRESENCIA!
+            </div>
+
+            <div class="signature">
+                Con cariño,<br>
+                Mariely Duran Alipaz
+            </div>
+        </div>
+    </div>
+</body>
+</html>
